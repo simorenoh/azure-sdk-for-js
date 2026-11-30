@@ -413,7 +413,7 @@ describe("My test", () => {
 
 ```typescript
 import type { TestInfo } from "@azure-tools/test-recorder";
-import { Recorder, RecorderStartOptions } from "@azure-tools/test-recorder";
+import { env, Recorder, RecorderStartOptions } from "@azure-tools/test-recorder";
 import PurviewDataMap, { PurviewDataMapClient } from "../../../src/index.js";
 import { createTestCredential } from "@azure-tools/test-credential";
 import type { ClientOptions } from "@azure-rest/core-client";
@@ -443,18 +443,20 @@ export async function createRecorder(context: TestInfo): Promise<Recorder> {
 }
 
 // Step 2: Add your client creation factory
-export function createClient(recorder: Recorder, options?: ClientOptions): PurviewDataMapClient {
+export async function createClient(
+  recorder: Recorder,
+  options?: ClientOptions,
+): Promise<PurviewDataMapClient> {
   // Use createTestCredential to record AAD traffic so it could work in playback mode
   const credential = createTestCredential();
   // Use recorder.configureClientOptions to add the recording policy in the client options
-  const client = PurviewDataMap("<endpoint>", credential, recorder.configureClientOptions(options));
-  return client;
+  return PurviewDataMap(env.ENDPOINT ?? "", credential, recorder.configureClientOptions({ options }));
 }
 ```
 
 ## Example 2: Basic HLC test interaction and recording for Azure management service
 
-At the code structure [section](#code-structure), we described if your SDK is generated based on HLC, we'll generate a sample test named `sampleTest.ts` for you.
+At the code structure [section](#code-structure), we described if your SDK is generated based on HLC, we'll generate a sample test named `sampleTest.spec.ts` for you.
 
 Next, we'll take the package `@azure/arm-monitor` as an example to guide you how to add your own test case. Below are the steps:
 

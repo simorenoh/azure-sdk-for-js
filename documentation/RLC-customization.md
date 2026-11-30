@@ -117,11 +117,11 @@ Some services implement a pagination pattern in which getting the next page can 
 
 The standard pagination pattern, assumes `GET` for getting the next pages. In this case, we can implement a custom paginate helper that has the same public interface as the generated helper but under the hoods has an additional pagination implementation to use `POST`. Also this custom helper has an internal map that indicates which operations need `POST` and which need `GET`.
 
-Here is an example implementation. Remember to replace the `paginationMapping` with your service's specific endpoints. The generated paging helper is hidden and the custom paginate helper is exposed.
+Here is an example implementation. Remember to replace the `paginationMapping` with your service's specific endpoints. The generated paging helper is hidden and the custom paginate helper is exposed. Note that `getPagedAsyncIterator`, `PagedResult`, `getNextLink`, `getElements`, `getPaginationProperties` and `checkPagingRequest` are not exported by the generated helper, so copy their implementations into your custom helper file (or export them from the generated helper).
 
 ```typescript
 import { Client, createRestError, PathUncheckedResponse } from "@azure-rest/core-client";
-import { PaginateReturn, PagingOptions, getPagedAsyncIterator, PagedAsyncIterableIterator, PagedResult } from "./generated/paginateHelper";
+import { PaginateReturn, PagingOptions, PagedAsyncIterableIterator } from "./generated/paginateHelper";
 
 export function paginate<TResponse extends PathUncheckedResponse>(
   client: Client,
