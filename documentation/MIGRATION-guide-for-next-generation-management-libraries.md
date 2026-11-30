@@ -118,7 +118,7 @@ You may change it into a promise based
 const callback = function handle(...args) {
   // callback function body
 };
-getInstanceView(resourceGroupName, cloudServiceName).then(...(args) => handle(...args));
+getInstanceView(resourceGroupName, cloudServiceName).then((...args) => handle(...args));
 ```
 
 ## List Operations
@@ -184,7 +184,7 @@ Many operations may take a long time to finish before receiving the desired resp
     cloudServiceName: string,
     options?: CloudServicesCreateOrUpdateOptionalParams
   ): Promise&lt;PollerLike<
-        PollOperationState&lt;CloudServicesCreateOrUpdateResponse>,
+        OperationState&lt;CloudServicesCreateOrUpdateResponse>,
         CloudServicesCreateOrUpdateResponse
       >
     >
@@ -232,17 +232,17 @@ The following table compares `LROPoller` and `PollerLike`:
 | return final results                                                       | `pollUntilFinished()`                        | `pollUntilDone()`                                                                                                                                                                                               |
 | poll                                                                       | `poll()`                                     | `poll()`                                                                                                                                                                                                        |
 | access the current state after receiving the response of each poll request | N/A                                          | `onProgress()`                                                                                                                                                                                                  |
-| check whether the operation finished                                       | `isFinished()` / `isFinalStatusAcceptable()` | `isDone()`                                                                                                                                                                                                      |
-| stop polling                                                               | N/A                                          | `stopPolling()`                                                                                                                                                                                                 |
-| check if the polling stopped                                               | N/A                                          | `isStopped()`                                                                                                                                                                                                   |
-| cancel the operation                                                       | N/A                                          | `cancelOperation()`                                                                                                                                                                                             |
-| get the current operation state                                            | `getPollState()`                             | `getOperationState()`                                                                                                                                                                                           |
-| access the final result                                                    | `getOperationResponse()`                     | `getResult()`                                                                                                                                                                                                   |
-| serialize the poller state                                                 | N/A                                          | `toString()`                                                                                                                                                                                                    |
+| check whether the operation finished                                       | `isFinished()` / `isFinalStatusAcceptable()` | `isDone`                                                                                                                                                                                                        |
+| stop polling                                                               | N/A                                          | N/A                                                                                                                                                                                                             |
+| check if the polling stopped                                               | N/A                                          | N/A                                                                                                                                                                                                             |
+| cancel the operation                                                       | N/A                                          | N/A                                                                                                                                                                                                             |
+| get the current operation state                                            | `getPollState()`                             | `operationState`                                                                                                                                                                                                |
+| access the final result                                                    | `getOperationResponse()`                     | `result`                                                                                                                                                                                                        |
+| serialize the poller state                                                 | N/A                                          | `serialize()`                                                                                                                                                                                                    |
 | get the most recent response                                               | `getMostRecentResponse()`                    | can be accessed using the [`onResponse`](https://github.com/Azure/azure-sdk-for-js/blob/35f86a68def5022d4c03a32d4c8c0362a0158772/sdk/core/core-client/src/interfaces.ts#L115) callback in the operation options |
 | get the current operation status                                           | `getOperationStatus()`                       | can be accessed using the [`onResponse`](https://github.com/Azure/azure-sdk-for-js/blob/35f86a68def5022d4c03a32d4c8c0362a0158772/sdk/core/core-client/src/interfaces.ts#L115) callback in the operation options |
 
-And here are examples of how to commonly use one of the `beginCreateOrUpdateAndWait` LROs found in `@azure/compute`:
+And here are examples of how to commonly use one of the `beginCreateOrUpdateAndWait` LROs found in `@azure/arm-compute`:
 
 <!-- markdownlint-disable MD033 -->
 <table>
@@ -283,7 +283,7 @@ const poller = await computeClient.dedicatedHosts.beginCreateOrUpdate(
   parameter
 );
 poller.onProgress((state) => {
-  console.log(`Are we done yet? ${Boolean(state.isCompleted)}`);
+  console.log(`Current status: ${state.status}`);
 })
 const result = await poller.pollUntilDone().then((response) => {
   console.log(response);
@@ -317,7 +317,7 @@ await computeClient.dedicatedHosts
       <pre lang="typescript">
 const computeClient = new compute.ComputeManagementClient(credential, subscriptionId);
 await computeClient.dedicatedHosts
-  .beginCreateOrUpdateAndWait(resourceGroupName, hostGroupName, hostName, parameter)
+  .createOrUpdate(resourceGroupName, hostGroupName, hostName, parameter)
   .then((response) => {
     console.log(response);
   });

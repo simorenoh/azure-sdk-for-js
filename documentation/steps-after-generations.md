@@ -91,7 +91,7 @@ See the [Javascript Codegen Quick Start for Test](https://github.com/Azure/azure
 
     ```shell
     pnpm turbo build --filter=${PACKAGE_NAME}... --token 1
-    SET TEST_MODE=playback&& pnpm test # this will run live test and generate a recordings folder, you will need to submit it in the PR.
+    SET TEST_MODE=playback&& pnpm test # this will run the tests in playback mode using existing recordings; no new recordings are generated.
     ```
 
 # How to write samples
@@ -121,11 +121,13 @@ Then, we provide tools to automatically change it into workable samples in both 
 You will need to add a sample configuration section in your `package.json` file and put the following content into it.
 
 ```json
-  "//sampleConfiguration": {
-    "productName": "A description of your services",
-    "productSlugs": ["azure"],
-    "disableDocsMs": true,
-    "apiRefLink": "<the-link-to-your-service-on-learn.microsoft.com>"
+  "//metadata": {
+    "sampleConfiguration": {
+      "productName": "A description of your services",
+      "productSlugs": ["azure"],
+      "disableDocsMs": true,
+      "apiRefLink": "<the-link-to-your-service-on-learn.microsoft.com>"
+    }
   }
 ```
 
@@ -159,8 +161,8 @@ cd ${PROJECT_ROOT} && pnpm lint:fix
 
 # Adding a new third-party runtime dependency
 
-Shipped client and management libraries (those with `"sdk-type": "client"` or
-`"sdk-type": "mgmt"` in `package.json`) may not take a new third-party runtime
+Shipped client, management, and provisioning libraries (those with
+`"sdk-type": "client"`, `"mgmt"`, or `"provisioning"` in `package.json`) may not take a new third-party runtime
 dependency without approval. This is enforced in CI by the
 `@azure/azure-sdk/ts-package-json-approved-dependencies` ESLint rule (part of
 `pnpm lint`), which validates the `dependencies` field of every in-scope
@@ -210,7 +212,7 @@ pnpm pack
 
 You may send this artifact to your customer if your services are still in private preview and some customers want to try it out.
 
-# Create/Update the ci.yaml
+# Create/Update the ci.yml
 
 Now, if everything looks good to you, you can submit a PR in `azure-sdk-for-js` repo with all the changes you made above. Before you do that, you need to add/update the `ci.yml` file. Depends on whether there's already one in your package folder.
 
