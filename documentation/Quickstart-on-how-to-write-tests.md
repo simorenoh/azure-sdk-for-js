@@ -369,6 +369,7 @@ This simple test creates a resource and checks that the service handles it corre
 import { Recorder } from "@azure-tools/test-recorder";
 import { describe, it, assert, beforeEach, afterEach } from "vitest";
 import type { PurviewDataMapClient } from "../../src/index.js";
+import { isUnexpected } from "../../src/isUnexpected.js";
 import { createClient, createRecorder } from "./utils/recordedClient.js";
 
 describe("My test", () => {
@@ -414,7 +415,8 @@ describe("My test", () => {
 ```typescript
 import type { TestInfo } from "@azure-tools/test-recorder";
 import { Recorder, RecorderStartOptions } from "@azure-tools/test-recorder";
-import PurviewDataMap, { PurviewDataMapClient } from "../../../src/index.js";
+import type { PurviewDataMapClient } from "../../../src/index.js";
+import PurviewDataMap from "../../../src/index.js";
 import { createTestCredential } from "@azure-tools/test-credential";
 import type { ClientOptions } from "@azure-rest/core-client";
 
@@ -454,7 +456,7 @@ export function createClient(recorder: Recorder, options?: ClientOptions): Purvi
 
 ## Example 2: Basic HLC test interaction and recording for Azure management service
 
-At the code structure [section](#code-structure), we described if your SDK is generated based on HLC, we'll generate a sample test named `sampleTest.ts` for you.
+At the code structure [section](#code-structure), we described if your SDK is generated based on HLC, we'll generate a sample test named `sampleTest.spec.ts` for you.
 
 Next, we'll take the package `@azure/arm-monitor` as an example to guide you how to add your own test case. Below are the steps:
 

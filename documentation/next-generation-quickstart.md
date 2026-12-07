@@ -153,7 +153,7 @@ const resourcesClient = new resources.ResourceManagementClient(credential, subsc
 TypeScript
 
 ```typescript
-async function updateResourceGroup(resourceGroupName: string) {
+async function createResourceGroup(resourceGroupName: string) {
   const parameter: ResourceGroup = {
     location: "eastus",
     tags: {
@@ -295,9 +295,7 @@ TypeScript
 
 ```typescript
 async function deleteResourceGroup(resourceGroupName: string) {
-  await resourcesClient.resourceGroups.delete(resourceGroupName).then((result) => {
-    console.log(result);
-  });
+  await resourcesClient.resourceGroups.beginDeleteAndWait(resourceGroupName);
 }
 ```
 
@@ -305,9 +303,7 @@ JavaScript
 
 ```javascript
 async function deleteResourceGroup(resourceGroupName) {
-  await resourcesClient.resourceGroups.delete(resourceGroupName).then((result) => {
-    console.log(result);
-  });
+  await resourcesClient.resourceGroups.beginDeleteAndWait(resourceGroupName);
 }
 ```
 
