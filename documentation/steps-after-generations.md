@@ -104,17 +104,18 @@ To learn more, you could refer to the below samples:
 
 After the `samples-dev` folder change is finished, you will need to change the `tsconfig.json` to make sure the dev samples can be compiled and build correctly.
 
-You will need to add this part to the `compilerOptions` of your `tsconfig.json` file so that the Samples engine could resolve the `sample-dev` package against the source code of the SDK.
-
-``` json
-    "paths": { "@azure/agrifood-farming": ["./src/index"] }
-```
-
-And change the *"include"* part to
+Your package should have a `tsconfig.samples.json` that extends `../../../tsconfig.samples.base.json` (which already includes `samples-dev`) and maps the package name to the build output so the Samples engine can resolve it:
 
 ```json
-  "include": ["./src/**/*.ts", "./test/**/*.ts", "samples-dev/**/*.ts"],
+{
+  "extends": "../../../tsconfig.samples.base.json",
+  "compilerOptions": {
+    "paths": { "@azure/<your-package>": ["./dist/esm"] }
+  }
+}
 ```
+
+See [sdk/template/template/tsconfig.samples.json](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/template/template/tsconfig.samples.json) for a working example.
 
 Then, we provide tools to automatically change it into workable samples in both TypeScript and JavaScript. And, you just need to add a `sampleConfiguration` in your `package.json`.
 
@@ -159,8 +160,8 @@ cd ${PROJECT_ROOT} && pnpm lint:fix
 
 # Adding a new third-party runtime dependency
 
-Shipped client and management libraries (those with `"sdk-type": "client"` or
-`"sdk-type": "mgmt"` in `package.json`) may not take a new third-party runtime
+Shipped client, management, and provisioning libraries (those with `"sdk-type": "client"`,
+`"sdk-type": "mgmt"`, or `"sdk-type": "provisioning"` in `package.json`) may not take a new third-party runtime
 dependency without approval. This is enforced in CI by the
 `@azure/azure-sdk/ts-package-json-approved-dependencies` ESLint rule (part of
 `pnpm lint`), which validates the `dependencies` field of every in-scope
@@ -210,7 +211,7 @@ pnpm pack
 
 You may send this artifact to your customer if your services are still in private preview and some customers want to try it out.
 
-# Create/Update the ci.yaml
+# Create/Update the ci.yml
 
 Now, if everything looks good to you, you can submit a PR in `azure-sdk-for-js` repo with all the changes you made above. Before you do that, you need to add/update the `ci.yml` file. Depends on whether there's already one in your package folder.
 
