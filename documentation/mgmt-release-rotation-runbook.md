@@ -38,7 +38,7 @@ Use the workflows' findings and links to identify the next action rather than re
 | `mgmt-review` reports tooling issues | Send the finding and affected package to the JS owner to coordinate a tooling fix. Do not patch regenerated output just to silence a finding. |
 | `mgmt-review` reports no API design issues | Continue checking merge guidance and human blockers. This is advisory, not approval. |
 | Next Steps to Merge lists failed CI checks | Relay the listed fixes and log links to the service team. Escalate pipeline infrastructure or generator failures to the JS owner. Wait for updated checks and guidance after fixes. |
-| PR has merge conflicts, especially in `pnpm-lock.yaml` | No manual resolution is needed; daily automation resolves these conflicts. Wait for the automation update and the resulting CI checks before proceeding. |
+| PR has merge conflicts, especially in `pnpm-lock.yaml` | No manual resolution is needed; the AutoPR lockfile workflow (`.github/workflows/resolve-autopr-lockfile.yml`) resolves these conflicts after `pnpm-lock.yaml` changes land on main, or it can be run via `workflow_dispatch`. Wait for the automation update and the resulting CI checks before proceeding. |
 | Next Steps to Merge requests new-package pipeline setup | Either the PR author or reviewer can post `/azp run prepare-pipelines` as a separate PR comment. Check existing requests and pipeline responses before requesting it again; a request alone does not prove setup succeeded. |
 | Next Steps to Merge says all CI checks passed and the PR is ready for review | Continue with Step 4. This confirms CI readiness, not that management review is complete or that a human has approved. |
 
