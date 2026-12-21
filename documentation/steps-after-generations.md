@@ -102,12 +102,12 @@ To learn more, you could refer to the below samples:
 - DPG sample: [the samples of OpenAIClient](https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/openai/openai/samples-dev)
 - RLC sample: [the samples of MapsRouteClient](https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/maps/maps-route-rest/samples-dev)
 
-After the `samples-dev` folder change is finished, you will need to change the `tsconfig.json` to make sure the dev samples can be compiled and build correctly.
+After the `samples-dev` folder change is finished, you will need to change the `tsconfig.samples.json` to make sure the dev samples can be compiled and build correctly.
 
-You will need to add this part to the `compilerOptions` of your `tsconfig.json` file so that the Samples engine could resolve the `sample-dev` package against the source code of the SDK.
+You will need to add this part to the `compilerOptions` of your `tsconfig.samples.json` file so that the Samples engine could resolve the `sample-dev` package against the source code of the SDK.
 
 ``` json
-    "paths": { "@azure/agrifood-farming": ["./src/index"] }
+    "paths": { "@azure/agrifood-farming": ["./dist/esm"] }
 ```
 
 And change the *"include"* part to
