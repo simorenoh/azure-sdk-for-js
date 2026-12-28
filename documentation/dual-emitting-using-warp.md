@@ -10,7 +10,7 @@ When a module is `require`d in commonJS, `__dirname` and `__filename` are availa
 
 Likewise, in CommonJS the globals `import.meta.*` are not available for usage.
 
-Our build tool, [warp](https://github.com/Azure/azure-sdk-for-js/blob/main/common/tools/warp/README.md), provides a [polyfill substitution](https://github.com/Azure/azure-sdk-for-js/blob/main/common/tools/warp/README.md#polyfill-substitution) mechanism for automatically substituting the correct source file depending on the build target.
+Our build tool, [warp](https://github.com/Azure/azure-sdk-for-js/blob/main/common/tools/warp/README.md), provides a [polyfill substitution](https://github.com/Azure/azure-sdk-for-js/blob/main/common/tools/warp/README.md#polyfill-substitution) mechanism for automatically substituting the correct source file depending on the build target. Polyfill substitution is opt-in: set `polyfillSuffix` on the target in `warp.config.yml` (for example, `polyfillSuffix: "-cjs"` on the CommonJS target).
 
 In order to properly fetch the current filename or current dirname you could do the following:
 
