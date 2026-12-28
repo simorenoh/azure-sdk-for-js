@@ -127,8 +127,8 @@ This may be installed into a client during construction using the `additionalPol
 ```ts
 // Assuming the options bag inherits from CommonClientOptions as it should
 const client = new Client(endpoint, credential, {
-  additionalPolicies: [debugLoggingPolicy],
+  additionalPolicies: [{ policy: debugLoggingPolicy, position: "perRetry" }],
 });
 ```
 
-Note that the policy runs _after_ the default policies but _before_ any policies that are appended to the pipeline by the client itself, so for example it runs _after_ the retry policy, but _before_ an appended KeyCredentialPolicy or BearerTokenAuthenticationPolicy.
+With `position: "perRetry"`, the policy runs after the retry and signing phases, so it logs every attempt. With `position: "perCall"`, it runs once per operation, before the retry policy.

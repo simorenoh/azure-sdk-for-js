@@ -119,9 +119,12 @@ The standard pagination pattern, assumes `GET` for getting the next pages. In th
 
 Here is an example implementation. Remember to replace the `paginationMapping` with your service's specific endpoints. The generated paging helper is hidden and the custom paginate helper is exposed.
 
+The `checkPagingRequest`, `getNextLink` and `getElements` functions are not exported by the generated helper, so copy them from the generated `paginateHelper.ts` into your custom helper file. Adjust `itemName` and `nextLinkName` to match your service.
+
 ```typescript
 import { Client, createRestError, PathUncheckedResponse } from "@azure-rest/core-client";
-import { PaginateReturn, PagingOptions, getPagedAsyncIterator, PagedAsyncIterableIterator, PagedResult } from "./generated/paginateHelper";
+import { getPagedAsyncIterator, PagedResult } from "@azure/core-paging";
+import { PaginateReturn, PagingOptions, PagedAsyncIterableIterator } from "./generated/paginateHelper";
 
 export function paginate<TResponse extends PathUncheckedResponse>(
   client: Client,
@@ -147,7 +150,8 @@ export function paginate<TResponse extends PathUncheckedResponse>(
   // We need to check the response for success before trying to inspect it looking for
   // the properties to use for nextLink and itemName
   checkPagingRequest(initialResponse);
-  const { itemName, nextLinkName } = getPaginationProperties(initialResponse);
+  const itemName = "value";
+  const nextLinkName = "nextLink";
   const { customGetPage } = options;
   const pagedResult: PagedResult<TElement[]> = {
     firstPageLink: "",
